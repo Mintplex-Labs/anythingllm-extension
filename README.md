@@ -59,11 +59,26 @@ Then load it into Chrome:
 2. Click **Load unpacked** and select the `dist` folder.
 3. After a rebuild, click the reload icon on the extension's card.
 
+### Firefox
+
+Firefox (140 or later) builds into its own folder, `dist-firefox/`, from the same source. `scripts/firefox/manifest.mjs` derives its manifest from `public/manifest.json`, swapping Chrome's side panel for Firefox's sidebar.
+
+```sh
+yarn install --frozen-lockfile
+yarn dev:firefox           # rebuilds dist-firefox/ on every change
+yarn build:firefox         # one-off production build into dist-firefox/
+yarn build:firefox:prod    # build, then zip the add-on and its source into release/ for addons.mozilla.org
+yarn lint:firefox          # check dist-firefox/ with Mozilla's add-on linter
+```
+
+To load it, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and pick `dist-firefox/manifest.json`.
+
 ### Project layout
 
 | Path | What's in it |
 | --- | --- |
 | `public/manifest.json` | Extension manifest (name, version, permissions) |
+| `scripts/firefox/` | Firefox manifest and packaging |
 | `public/background.js` | Service worker: context menus, connection handling, side panel |
 | `public/contentScript.js` | Runs on pages to read content and relay connection requests |
 | `src/components/SidePanel/` | The side panel React app |

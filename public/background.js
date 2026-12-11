@@ -331,6 +331,27 @@ const ExtensionModel = {
   },
 };
 
+/**
+ * Opens the chat panel: Chrome's side panel, or Firefox's sidebar. Both only
+ * open from a user action, so call this before any await in the handler.
+ * @param {{windowId?: number, tabId?: number}} options - Chrome only; Firefox opens in the current window
+ * @returns {Promise<void>}
+ */
+function openPanel(options) {
+  if (chrome.sidePanel) return chrome.sidePanel.open(options);
+  return browser.sidebarAction.open();
+}
+
+// Shown when a page asks to connect but the panel could not open on its own,
+// which is always the case in Firefox: a page message is not a user action.
+const PENDING_CONNECTION_BADGE = "!";
+function flagPendingConnection() {
+  chrome.action.setBadgeText({ text: PENDING_CONNECTION_BADGE });
+  chrome.action.setTitle({
+    title: "AnythingLLM: a page wants to connect. Click to review.",
+  });
+}
+
 // Event Listeners
 chrome.runtime.onInstalled.addListener(async () => {
   await ExtensionModel.checkApiKeyValidity();
@@ -350,8 +371,8 @@ chrome.runtime.onMessage.addListener((message, sender, _sendResponse) => {
     const connection = parseConnectionString(message.connectionString);
     if (!connection) return;
     const requestedBy = sender.origin || new URL(sender.url).origin;
-    // sidePanel.open must run before any await to keep the user gesture.
-    chrome.sidePanel.open({ tabId: sender.tab.id });
+    // openPanel must run before any await to keep the user gesture.
+    openPanel({ tabId: sender.tab.id }).catch(flagPendingConnection);
     chrome.storage.session.set({
       pendingConnection: { ...connection, requestedBy },
     });
@@ -392,12 +413,12 @@ function getPageContent(tabId) {
 }
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
-  // sidePanel.open must run before any await to keep the user gesture.
+  // openPanel must run before any await to keep the user gesture.
   if (
     info.menuItemId === "askAnythingLLM" ||
     info.menuItemId.startsWith("quickAction-")
   ) {
-    chrome.sidePanel.open({ windowId: tab.windowId });
+    openPanel({ windowId: tab.windowId });
     const action = QUICK_ACTIONS[info.menuItemId.replace("quickAction-", "")];
     chrome.storage.session.set({
       pendingSelection: {
@@ -412,7 +433,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   }
 
   if (info.menuItemId === "chatWithPage") {
-    chrome.sidePanel.open({ windowId: tab.windowId });
+    openPanel({ windowId: tab.windowId });
     chrome.storage.session.set({
       pendingPage: { id: crypto.randomUUID(), tabId: tab.id },
     });
@@ -420,7 +441,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
   }
 
   if (info.menuItemId === "addImageToChat") {
-    chrome.sidePanel.open({ windowId: tab.windowId });
+    openPanel({ windowId: tab.windowId });
     chrome.storage.session.set({
       pendingImage: { id: crypto.randomUUID(), srcUrl: info.srcUrl },
     });
@@ -482,7 +503,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
 chrome.commands.onCommand.addListener((command, tab) => {
   if (command !== "open-side-panel" || !tab) return;
-  chrome.sidePanel.open({ windowId: tab.windowId });
+  openPanel({ windowId: tab.windowId });
 });
 
 // Remove context menu items when connection is lost
@@ -492,10 +513,22 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
       ContextMenuModel.remove();
     }
   }
+  if (namespace === "session" && changes.pendingConnection?.oldValue) {
+    if (changes.pendingConnection.newValue) return;
+    chrome.action.getBadgeText({}).then((text) => {
+      if (text !== PENDING_CONNECTION_BADGE) return;
+      chrome.action.setBadgeText({ text: "" });
+      chrome.action.setTitle({ title: "AnythingLLM Extension" });
+    });
+  }
 });
 
 // The toolbar icon always opens the chat panel; connecting happens in there.
-chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+if (chrome.sidePanel) {
+  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+} else {
+  chrome.action.onClicked.addListener(() => browser.sidebarAction.toggle());
+}
 
 // Update workspaces periodically
 chrome.alarms.create("updateWorkspaces", { periodInMinutes: 1 });
