@@ -31,8 +31,9 @@ manifest.browser_specific_settings = {
     id: GECKO_ID,
     // 140 (an ESR) is the first release that reads data_collection_permissions.
     strict_min_version: "140.0",
-    // Page text and selections are sent to the AnythingLLM server the user connects.
-    data_collection_permissions: { required: ["websiteContent"] },
+    // No telemetry: page text and chats go only to the user's own AnythingLLM
+    // instance, which Mozilla does not count as collection by the developer.
+    data_collection_permissions: { required: ["none"] },
   },
 };
 
