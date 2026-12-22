@@ -116,6 +116,10 @@ const TRANSLATIONS = {
     loadFailed: "Couldn't load this chat.",
     thinking: "Thinking...",
     noResponse: "No response.",
+    promptRemoved:
+      "This prompt was removed due to your admin's retention policy.",
+    responseRemoved:
+      "This chat was removed due to your admin's retention policy.",
     routedTo: "Routed to <model>{{model}}</model>",
     routedToByRule: "Routed to <model>{{model}}</model> by {{rule}}",
     imageAborted: "Image generation was aborted",

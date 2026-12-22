@@ -33,6 +33,7 @@ const THINK_PATTERN =
  */
 export default function ChatMessage({ message, connection }) {
   const { t } = useTranslation();
+  if (message.retentionRemoved) return <RetentionRemoved role={message.role} />;
   if (message.role === "user") return <UserMessage message={message} />;
 
   const { thoughts, text } = splitThinking(message.content);
@@ -115,6 +116,18 @@ function splitThinking(content) {
     })
     .trim();
   return { thoughts, text };
+}
+
+function RetentionRemoved({ role }) {
+  const { t } = useTranslation();
+  const isUser = role === "user";
+  return (
+    <p
+      className={`text-xs italic text-zinc-400 light:text-slate-500 ${isUser ? "text-right" : ""}`}
+    >
+      {isUser ? t("chat.promptRemoved") : t("chat.responseRemoved")}
+    </p>
+  );
 }
 
 function UserMessage({ message }) {
