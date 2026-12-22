@@ -520,6 +520,14 @@ function emptyReply(id) {
  */
 function historyToMessages(history) {
   return history.map((entry) => {
+    // The retention policy of the instance wiped this message. The content
+    // it comes with is only a notice, shown translated by ChatMessage.
+    if (entry.retentionRemoved)
+      return {
+        id: crypto.randomUUID(),
+        role: entry.role,
+        retentionRemoved: true,
+      };
     if (entry.role === "user")
       return {
         id: crypto.randomUUID(),
