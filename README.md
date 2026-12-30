@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/anythingllm-browser-compa/pncmdlebcopjodenlllcomedphdmeogm">Chrome Web Store</a> •
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/anythingllm-browser-companion/">Firefox Add-ons</a> •
   <a href="#features">Features</a> •
   <a href="#getting-started">Getting started</a> •
   <a href="#development">Development</a> •
@@ -35,8 +36,8 @@
 
 ## Getting started
 
-1. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/anythingllm-browser-compa/pncmdlebcopjodenlllcomedphdmeogm), or [build it yourself](#development).
-2. Click the toolbar icon, or press `Alt+Shift+L`, to open the side panel.
+1. Install from the [Chrome Web Store](https://chromewebstore.google.com/detail/anythingllm-browser-compa/pncmdlebcopjodenlllcomedphdmeogm) or [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/anythingllm-browser-companion/), or [build it yourself](#development).
+2. Click the toolbar icon, or press `Alt+Shift+L`, to open the side panel (the sidebar in Firefox).
 3. In AnythingLLM, go to **Settings > Tools > Browser Extension** and click **Connect**, then approve the request in the panel. You can also paste the connection string into the panel instead.
 4. Pick a workspace and start chatting.
 
