@@ -12,8 +12,18 @@
 </p>
 
 <p align="center">
-  <a href="https://chromewebstore.google.com/detail/anythingllm-browser-compa/pncmdlebcopjodenlllcomedphdmeogm">Chrome Web Store</a> •
-  <a href="https://addons.mozilla.org/en-US/firefox/addon/anythingllm-browser-companion/">Firefox Add-ons</a> •
+  <a href="https://chromewebstore.google.com/detail/anythingllm-browser-compa/pncmdlebcopjodenlllcomedphdmeogm"><img src="https://img.shields.io/chrome-web-store/v/pncmdlebcopjodenlllcomedphdmeogm?label=chrome%20web%20store" alt="Chrome Web Store version"></a>
+  <a href="https://chromewebstore.google.com/detail/anythingllm-browser-compa/pncmdlebcopjodenlllcomedphdmeogm"><img src="https://img.shields.io/chrome-web-store/users/pncmdlebcopjodenlllcomedphdmeogm" alt="Chrome Web Store users"></a>
+  <a href="https://chromewebstore.google.com/detail/anythingllm-browser-compa/pncmdlebcopjodenlllcomedphdmeogm"><img src="https://img.shields.io/chrome-web-store/rating/pncmdlebcopjodenlllcomedphdmeogm" alt="Chrome Web Store rating"></a>
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/anythingllm-browser-companion/"><img src="https://img.shields.io/amo/v/anythingllm-browser-companion?label=firefox%20add-ons" alt="Firefox Add-ons version"></a>
+</p>
+
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/anythingllm-browser-compa/pncmdlebcopjodenlllcomedphdmeogm"><img src="src/media/chrome-web-store.png" alt="Available in the Chrome Web Store" height="58"></a>
+  <a href="https://addons.mozilla.org/en-US/firefox/addon/anythingllm-browser-companion/"><img src="src/media/firefox-addons.svg" alt="Get the add-on for Firefox" height="58"></a>
+</p>
+
+<p align="center">
   <a href="#features">Features</a> •
   <a href="#getting-started">Getting started</a> •
   <a href="#development">Development</a> •
